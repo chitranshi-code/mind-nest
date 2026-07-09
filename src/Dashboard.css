@@ -1,0 +1,364 @@
+/* ============================================
+   DASHBOARD STYLES
+   Wellness Hub with To Do, Journal, Mood Tracker
+   ============================================ */
+
+:root {
+  --primary-color: #d4a574;
+  --primary-dark: #c9956f;
+  --text-dark: #2c2c2c;
+  --text-light: #8b7d6b;
+  --bg-light: #faf7f2;
+  --bg-lighter: #f3ede4;
+}
+
+/* ============================================
+   MAIN CONTAINER
+   ============================================ */
+
+.dashboard-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-lighter) 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  z-index: 1;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* ============================================
+   DECORATIVE BACKGROUND
+   ============================================ */
+
+.dashboard-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dashboard-bg-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(212, 165, 116, 0.12) 0%, transparent 70%);
+  top: -100px;
+  right: -100px;
+}
+
+.dashboard-bg-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(230, 190, 150, 0.1) 0%, transparent 70%);
+  bottom: 50px;
+  left: -50px;
+}
+
+.dashboard-bg-3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(201, 149, 111, 0.08) 0%, transparent 70%);
+  top: 40%;
+  right: 5%;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.dashboard-header {
+  text-align: center;
+  animation: slideUpIn 0.8s ease-out;
+}
+
+.dashboard-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0 0 12px;
+  letter-spacing: -0.5px;
+}
+
+.dashboard-subtitle {
+  font-size: 16px;
+  color: var(--text-light);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ============================================
+   OPTIONS GRID
+   ============================================ */
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  width: 100%;
+  animation: slideUpIn 0.8s ease-out 0.2s both;
+}
+
+/* ============================================
+   OPTION CARDS
+   ============================================ */
+
+.option-card {
+  position: relative;
+  padding: 40px 30px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  min-height: 300px;
+  justify-content: space-between;
+}
+
+.option-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.option-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.option-card:hover::before {
+  opacity: 1;
+}
+
+.option-card:active {
+  transform: translateY(-4px);
+}
+
+/* ============================================
+   CARD CONTENT
+   ============================================ */
+
+.option-emoji {
+  font-size: 48px;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.option-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0 0 12px;
+  letter-spacing: -0.3px;
+}
+
+.option-description {
+  font-size: 14px;
+  color: var(--text-light);
+  margin: 0 0 20px;
+  line-height: 1.6;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-icon {
+  font-size: 32px;
+  margin-top: 16px;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.option-card:hover .option-icon {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.option-arrow {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 28px;
+  color: var(--primary-dark);
+  opacity: 0;
+  transition: all 0.3s ease;
+  transform: translateX(-10px);
+}
+
+.option-card:hover .option-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================
+   SELECTED MESSAGE
+   ============================================ */
+
+.selected-message {
+  background: linear-gradient(135deg, #fff9f0 0%, #f8f3ed 100%);
+  border-left: 4px solid var(--primary-color);
+  padding: 20px 24px;
+  border-radius: 12px;
+  text-align: center;
+  animation: slideUpIn 0.6s ease-out;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.selected-message p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.message-hint {
+  font-size: 13px !important;
+  color: var(--text-light) !important;
+  font-weight: 400 !important;
+  font-style: italic;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.dashboard-footer {
+  text-align: center;
+  padding: 24px;
+  background: rgba(212, 165, 116, 0.08);
+  border-radius: 16px;
+  animation: slideUpIn 0.8s ease-out 0.4s both;
+}
+
+.dashboard-footer p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.footer-subtext {
+  font-size: 13px !important;
+  color: var(--text-light) !important;
+  font-weight: 400 !important;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes slideUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+  .dashboard-title {
+    font-size: 28px;
+  }
+
+  .dashboard-subtitle {
+    font-size: 14px;
+  }
+
+  .options-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .option-card {
+    padding: 32px 24px;
+    min-height: 280px;
+  }
+
+  .option-emoji {
+    font-size: 40px;
+  }
+
+  .option-title {
+    font-size: 20px;
+  }
+
+  .option-description {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-title {
+    font-size: 24px;
+  }
+
+  .dashboard-content {
+    gap: 28px;
+  }
+
+  .options-grid {
+    gap: 16px;
+  }
+
+  .option-card {
+    padding: 24px 20px;
+    min-height: 260px;
+  }
+
+  .option-emoji {
+    font-size: 36px;
+  }
+
+  .option-title {
+    font-size: 18px;
+  }
+
+  .option-icon {
+    font-size: 28px;
+  }
+
+  .dashboard-footer p {
+    font-size: 13px;
+  }
+
+  .footer-subtext {
+    font-size: 12px !important;
+  }
+}

@@ -1,0 +1,404 @@
+/* ============================================
+   WELCOME ANIMATION STYLES
+   Post-Login Safe Space Animation
+   ============================================ */
+
+:root {
+  --primary-color: #d4a574;
+  --primary-dark: #c9956f;
+  --text-dark: #2c2c2c;
+  --text-light: #8b7d6b;
+  --bg-light: #faf7f2;
+  --bg-lighter: #f3ede4;
+}
+
+/* ============================================
+   MAIN CONTAINER
+   ============================================ */
+
+.welcome-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-lighter) 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.welcome-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  z-index: 1;
+}
+
+/* ============================================
+   DECORATIVE BACKGROUND CIRCLES
+   ============================================ */
+
+.welcome-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.welcome-bg-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 165, 116, 0.12) 0%,
+    transparent 70%
+  );
+  top: -100px;
+  right: -100px;
+  z-index: 0;
+}
+
+.welcome-bg-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(230, 190, 150, 0.1) 0%,
+    transparent 70%
+  );
+  bottom: 50px;
+  left: -50px;
+  z-index: 0;
+}
+
+.welcome-bg-3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(
+    circle,
+    rgba(201, 149, 111, 0.08) 0%,
+    transparent 70%
+  );
+  top: 50%;
+  right: 5%;
+  z-index: 0;
+}
+
+/* ============================================
+   ANIMATION STAGE (Rabbit & Book Container)
+   ============================================ */
+
+.animation-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 320px;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+}
+
+/* ============================================
+   RABBIT ANIMATION
+   ============================================ */
+
+.rabbit-container {
+  width: 120px;
+  height: 120px;
+  animation: rabbitSlideIn 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: 0.3s;
+}
+
+.rabbit-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes rabbitSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-200px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Rabbit happy bounce when they meet */
+@keyframes rabbitHug {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.rabbit-container {
+  animation: rabbitSlideIn 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    rabbitHug 0.8s ease-in-out 1.5s both;
+}
+
+/* ============================================
+   BOOK ANIMATION
+   ============================================ */
+
+.book-container {
+  width: 100px;
+  height: 120px;
+  animation: bookSlideIn 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: 0.3s;
+}
+
+.book-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes bookSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(200px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Book happy tilt when they meet */
+@keyframes bookHug {
+  0% {
+    transform: translateX(0) rotateZ(0deg);
+  }
+  50% {
+    transform: translateX(-8px) rotateZ(-5deg);
+  }
+  100% {
+    transform: translateX(0) rotateZ(0deg);
+  }
+}
+
+.book-container {
+  animation: bookSlideIn 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    bookHug 0.8s ease-in-out 1.5s both;
+}
+
+/* ============================================
+   SPARKLE/LIGHT EFFECT DURING HUG
+   ============================================ */
+
+.animation-stage::after {
+  content: '✨';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  opacity: 0;
+  animation: sparkleAppear 0.8s ease-in-out 1.5s forwards;
+  pointer-events: none;
+}
+
+@keyframes sparkleAppear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+/* ============================================
+   WELCOME MESSAGE (Shows after hug)
+   ============================================ */
+
+.welcome-message {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+  pointer-events: none;
+}
+
+.welcome-message.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  animation: slideUpIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes slideUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-message h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0 0 12px;
+  letter-spacing: -0.5px;
+}
+
+.welcome-message p {
+  font-size: 15px;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin: 8px 0;
+  letter-spacing: -0.2px;
+}
+
+/* ============================================
+   WELCOME BUTTON
+   ============================================ */
+
+.welcome-btn {
+  margin-top: 28px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(212, 165, 116, 0.3);
+  animation: slideUpIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.welcome-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(212, 165, 116, 0.4);
+}
+
+.welcome-btn:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   HEART ANIMATION (Optional floating hearts)
+   ============================================ */
+
+@keyframes floatingHeart {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-60px) translateX(var(--tx));
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 480px) {
+  .animation-stage {
+    height: 280px;
+    max-width: 100%;
+  }
+
+  .rabbit-container {
+    width: 100px;
+    height: 100px;
+  }
+
+  .book-container {
+    width: 85px;
+    height: 100px;
+  }
+
+  .welcome-message h2 {
+    font-size: 24px;
+  }
+
+  .welcome-message p {
+    font-size: 14px;
+  }
+
+  .welcome-btn {
+    padding: 12px 28px;
+    font-size: 14px;
+  }
+
+  .welcome-bg-1 {
+    width: 250px;
+    height: 250px;
+  }
+
+  .welcome-bg-2 {
+    width: 180px;
+    height: 180px;
+  }
+
+  .welcome-bg-3 {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 360px) {
+  .animation-stage {
+    height: 240px;
+  }
+
+  .rabbit-container {
+    width: 90px;
+    height: 90px;
+  }
+
+  .book-container {
+    width: 75px;
+    height: 90px;
+  }
+
+  .welcome-message h2 {
+    font-size: 22px;
+  }
+
+  .welcome-message p {
+    font-size: 13px;
+  }
+
+  .welcome-content {
+    gap: 30px;
+  }
+}
+
+/* ============================================
+   ANIMATIONS SUMMARY
+   ============================================ */
+
+/*
+Timeline:
+0.3s - 1.8s: Rabbit and book slide in from sides
+1.5s - 2.3s: They hug (bounce/tilt) + sparkle effect
+2.3s onwards: Welcome message fades in + button appears
+
+This creates a delightful sequence that communicates safety and warmth!
+*/
